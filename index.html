@@ -1,0 +1,1249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5cbd5">
+<title>Our Little Love Story ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#721b38;
+  --burgundy:#4d102b;
+  --rose:#d9829c;
+  --pink:#f5cbd5;
+  --cream:#fff1df;
+  --peach:#f6c18c;
+  --text:#59253a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+
+body {
+  width:100%;
+  min-width:0;
+  overflow-x:hidden;
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+}
+
+img {
+  max-width:100%;
+  display:block;
+}
+
+.heading {
+  font-family:'Playfair Display',serif;
+}
+
+.script {
+  font-family:'Dancing Script',cursive;
+}
+
+.page {
+  display:none;
+  width:100%;
+  min-height:100vh;
+  min-height:100svh;
+  animation:appear .7s ease;
+}
+
+.page.active {
+  display:flex;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.primary-btn {
+  background:linear-gradient(135deg,#ffd19e,#f2a6b9);
+  color:#682039;
+  padding:14px 30px;
+  border-radius:40px;
+  font-size:15px;
+  font-weight:600;
+  box-shadow:0 6px 20px #4d102b25;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px #4d102b35;
+}
+
+/* =================================
+   PAGE 0 - ROMANTIC ENVELOPE
+================================= */
+
+#envelopePage {
+  position:relative;
+  overflow:hidden;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+  padding:clamp(25px,5vh,60px) 20px;
+  background:
+    radial-gradient(circle at 15% 20%,#ffe9e8 0%,transparent 30%),
+    radial-gradient(circle at 85% 80%,#e9a5bb 0%,transparent 35%),
+    linear-gradient(140deg,#fce5dc,#f5c6d2,#df9bad);
+}
+
+.envelope-content {
+  position:relative;
+  z-index:2;
+  width:min(100%,550px);
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+}
+
+.envelope-top {
+  font-size:clamp(10px,2vw,13px);
+  letter-spacing:4px;
+  color:#943b5b;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.envelope-title {
+  font-family:'Playfair Display',serif;
+  color:#75213f;
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.25;
+  margin-bottom:12px;
+}
+
+.envelope-description {
+  color:#8e4560;
+  font-size:clamp(12px,2.5vw,15px);
+  margin-bottom:45px;
+}
+
+/* Envelope structure */
+
+.envelope {
+  position:relative;
+  width:min(310px,78vw);
+  height:min(200px,51vw);
+  min-height:160px;
+  cursor:pointer;
+  perspective:1000px;
+  filter:drop-shadow(0 18px 20px #75213f35);
+  transition:transform .4s;
+  animation:envelopeFloat 3s ease-in-out infinite;
+}
+
+.envelope:hover {
+  transform:translateY(-7px);
+}
+
+.envelope-back {
+  position:absolute;
+  inset:0;
+  background:#e8b99f;
+  border-radius:8px;
+  z-index:1;
+}
+
+.letter {
+  position:absolute;
+  left:7%;
+  top:8%;
+  width:86%;
+  height:85%;
+  background:#fff9ec;
+  border:1px solid #f3dfc6;
+  border-radius:5px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:#87344f;
+  z-index:2;
+  transition:transform 1s ease;
+}
+
+.letter p {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(19px,4vw,27px);
+}
+
+.letter small {
+  margin-top:8px;
+  font-size:10px;
+}
+
+.letter-heart {
+  color:#c14c71;
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  background:#eebd9f;
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  z-index:3;
+  border-radius:8px;
+}
+
+.envelope-flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#f7d5b8;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:transform .8s ease;
+  z-index:5;
+}
+
+.seal {
+  position:absolute;
+  left:50%;
+  top:47%;
+  transform:translate(-50%,-50%);
+  width:53px;
+  height:53px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#e56f91,#a92e56);
+  border:3px solid #f9d9d7;
+  box-shadow:0 4px 12px #75213f55;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:27px;
+  z-index:6;
+  transition:opacity .3s;
+}
+
+.envelope.open {
+  animation:none;
+}
+
+.envelope.open .envelope-flap {
+  transform:rotateX(180deg);
+  z-index:0;
+}
+
+.envelope.open .letter {
+  transform:translateY(-100px);
+}
+
+.envelope.open .seal {
+  opacity:0;
+}
+
+.envelope-hint {
+  margin-top:40px;
+  color:#87344f;
+  font-size:13px;
+  animation:hintPulse 2s infinite;
+}
+
+.bottom-decoration {
+  margin-top:45px;
+  font-family:'Dancing Script',cursive;
+  color:#8d3858;
+  font-size:23px;
+}
+
+/* Floating stickers */
+
+.sticker {
+  position:absolute;
+  z-index:1;
+  user-select:none;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 5px #8e345525);
+  animation:stickerFloat 4s ease-in-out infinite;
+}
+
+.sticker-one {top:12%;left:12%;font-size:clamp(25px,5vw,45px);}
+.sticker-two {top:18%;right:13%;font-size:clamp(30px,6vw,50px);animation-delay:.5s;}
+.sticker-three {top:45%;left:7%;font-size:35px;animation-delay:1s;}
+.sticker-four {top:38%;right:9%;font-size:35px;animation-delay:.7s;}
+.sticker-five {bottom:15%;left:16%;font-size:40px;animation-delay:1.2s;}
+.sticker-six {bottom:18%;right:15%;font-size:40px;animation-delay:.4s;}
+.sticker-seven {top:70%;left:8%;font-size:30px;animation-delay:1.5s;}
+.sticker-eight {top:72%;right:8%;font-size:30px;animation-delay:.9s;}
+.sticker-nine {top:8%;right:43%;font-size:23px;animation-delay:1.3s;}
+
+@keyframes envelopeFloat {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-10px);}
+}
+
+@keyframes stickerFloat {
+  0%,100% {transform:translateY(0) rotate(-5deg);}
+  50% {transform:translateY(-14px) rotate(7deg);}
+}
+
+@keyframes hintPulse {
+  0%,100% {opacity:.65;}
+  50% {opacity:1;}
+}
+
+/* =================================
+   PAGE 1 - INTRO
+================================= */
+
+#introPage {
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(140deg,#b94d50,#791d3d,#4c102d);
+  color:var(--cream);
+  padding:50px 7%;
+}
+
+.intro-container {
+  width:100%;
+  max-width:1050px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+  margin:auto;
+}
+
+.intro-text small {
+  letter-spacing:3px;
+  color:#ffd5a6;
+}
+
+.intro-text h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(50px,7vw,85px);
+  line-height:1.05;
+  margin:25px 0;
+}
+
+.intro-text p {
+  font-size:17px;
+  line-height:1.8;
+  margin-bottom:30px;
+  max-width:430px;
+}
+
+.hero-frame {
+  background:#fff0dd;
+  padding:13px 13px 55px;
+  border-radius:7px;
+  transform:rotate(2deg);
+  box-shadow:0 20px 45px #27091e55;
+  max-width:360px;
+  width:100%;
+  margin:auto;
+}
+
+.hero-frame img {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+}
+
+.hero-frame p {
+  text-align:center;
+  font-family:'Dancing Script',cursive;
+  font-size:26px;
+  color:#a33959;
+  margin-top:12px;
+}
+
+/* =================================
+   PAGE 2 - PHOTOBOOTH
+================================= */
+
+#photoPage {
+  flex-direction:column;
+  align-items:center;
+  background:linear-gradient(180deg,#fff1df,#f6d3d6);
+  padding:65px 6%;
+}
+
+.section-title {
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,6vw,55px);
+  color:var(--wine);
+}
+
+.section-subtitle {
+  text-align:center;
+  margin:12px auto 40px;
+  font-family:'Dancing Script',cursive;
+  font-size:26px;
+  color:#a44a68;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  width:100%;
+  max-width:1050px;
+}
+
+.photo-card {
+  background:#fffaf1;
+  padding:12px 12px 20px;
+  border-radius:8px;
+  box-shadow:0 8px 25px #71314b18;
+  transition:.3s;
+}
+
+.photo-card:hover {
+  transform:translateY(-7px) rotate(-1deg);
+}
+
+.photo-card img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.photo-card p {
+  font-family:'Dancing Script',cursive;
+  font-size:23px;
+  text-align:center;
+  padding-top:14px;
+  color:var(--wine);
+}
+
+.next-area {
+  text-align:center;
+  margin-top:45px;
+}
+
+/* =================================
+   PAGE 3 - PIN
+================================= */
+
+#passwordPage {
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  background:linear-gradient(145deg,#a6385c,#661834,#3e1029);
+  color:white;
+  padding:25px;
+}
+
+.lock-heart {
+  font-size:55px;
+  margin-bottom:10px;
+}
+
+#passwordPage h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,6vw,45px);
+}
+
+#passwordPage p {
+  margin:12px 0 25px;
+  color:#ffdbe5;
+}
+
+.pin-display {
+  display:flex;
+  gap:13px;
+  margin:15px 0 25px;
+}
+
+.pin-dot {
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  border:2px solid white;
+  background:transparent;
+}
+
+.pin-dot.filled {
+  background:#ffd3df;
+}
+
+.keypad {
+  display:grid;
+  grid-template-columns:repeat(3,65px);
+  gap:13px;
+}
+
+.key {
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#f7c5d5;
+  color:#711d3c;
+  font-size:23px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.key:hover {
+  background:#ffdba9;
+  transform:scale(1.07);
+}
+
+.key.special {
+  background:#e9a4b7;
+}
+
+#pinMessage {
+  min-height:25px;
+  margin-top:20px;
+  font-size:14px;
+  color:#ffcfda;
+}
+
+/* =================================
+   PAGE 4 - FINAL SURPRISE
+================================= */
+
+#finalPage {
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(140deg,#f8e1d4,#f4c7d1,#e7a5b7);
+  padding:60px 20px;
+}
+
+.final-container {
+  max-width:850px;
+  width:100%;
+  text-align:center;
+  margin:auto;
+}
+
+.final-container h1 {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(45px,8vw,70px);
+  color:#821e42;
+  margin-bottom:25px;
+}
+
+.final-photo {
+  width:min(100%,480px);
+  height:390px;
+  object-fit:cover;
+  padding:12px;
+  background:#fff9ee;
+  box-shadow:0 12px 30px #51172c30;
+  border-radius:5px;
+  margin:auto;
+}
+
+.love-letter {
+  max-width:700px;
+  background:#fff8ed;
+  padding:clamp(25px,5vw,50px);
+  margin:35px auto 0;
+  border-radius:10px;
+  box-shadow:0 10px 30px #77264418;
+  text-align:left;
+}
+
+.love-letter h2 {
+  font-family:'Dancing Script',cursive;
+  color:#9d3156;
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.love-letter p {
+  line-height:2;
+  font-size:15px;
+}
+
+.signature {
+  font-family:'Dancing Script',cursive;
+  text-align:right;
+  font-size:28px;
+  color:#a33b61;
+  margin-top:25px;
+}
+
+.ending-text {
+  font-family:'Dancing Script',cursive;
+  font-size:30px;
+  margin-top:35px;
+  color:#821e42;
+}
+
+/* Hearts */
+
+.heart {
+  position:fixed;
+  pointer-events:none;
+  animation:floatHeart 5s linear forwards;
+  z-index:10;
+}
+
+@keyframes floatHeart {
+  from {transform:translateY(0) rotate(0);opacity:1;}
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (min-width:1200px) {
+  .intro-container,.photo-grid,.final-container {
+    max-width:1150px;
+  }
+}
+
+@media (max-width:760px) {
+
+  #introPage,#photoPage,#finalPage {
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .intro-container {
+    grid-template-columns:1fr;
+    gap:40px;
+    text-align:center;
+  }
+
+  #introPage {
+    padding-top:55px;
+    padding-bottom:55px;
+  }
+
+  .intro-text p {
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .hero-frame img {
+    height:320px;
+  }
+
+  .photo-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+
+  .photo-card img {
+    height:210px;
+  }
+
+  .final-photo {
+    height:auto;
+    max-height:65vh;
+  }
+}
+
+@media (max-width:600px) {
+
+  #envelopePage {
+    padding:30px 15px;
+  }
+
+  .envelope-description {
+    margin-bottom:35px;
+  }
+
+  .sticker-one {left:5%;top:9%;}
+  .sticker-two {right:5%;top:13%;}
+  .sticker-three {left:3%;top:43%;}
+  .sticker-four {right:3%;top:40%;}
+  .sticker-five {left:5%;bottom:12%;}
+  .sticker-six {right:5%;bottom:14%;}
+
+  .envelope-hint {
+    margin-top:35px;
+  }
+}
+
+@media (max-width:450px) {
+
+  .photo-grid {
+    grid-template-columns:1fr;
+    max-width:340px;
+  }
+
+  .photo-card img {
+    height:300px;
+  }
+
+  .hero-frame img {
+    height:300px;
+  }
+
+  .love-letter p {
+    font-size:14px;
+  }
+}
+
+@media (max-width:380px) {
+
+  .keypad {
+    grid-template-columns:repeat(3,58px);
+    gap:10px;
+  }
+
+  .key {
+    width:58px;
+    height:58px;
+  }
+
+  .pin-display {
+    gap:10px;
+  }
+
+  .sticker {
+    font-size:23px;
+  }
+
+  .envelope {
+    width:75vw;
+    height:48vw;
+    min-height:145px;
+  }
+
+  .bottom-decoration {
+    margin-top:30px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     OPENING PAGE - ENVELOPE
+================================= -->
+
+<section class="page active" id="envelopePage">
+
+  <div class="sticker sticker-one">💗</div>
+  <div class="sticker sticker-two">🦋</div>
+  <div class="sticker sticker-three">🌷</div>
+  <div class="sticker sticker-four">✨</div>
+  <div class="sticker sticker-five">💌</div>
+  <div class="sticker sticker-six">💕</div>
+  <div class="sticker sticker-seven">🌸</div>
+  <div class="sticker sticker-eight">⭐</div>
+  <div class="sticker sticker-nine">💖</div>
+
+  <div class="envelope-content">
+
+    <p class="envelope-top">A SPECIAL MESSAGE FOR YOU</p>
+
+    <h1 class="envelope-title">
+      Someone has a little<br>
+      surprise for you...
+    </h1>
+
+    <p class="envelope-description">
+      Made with love, sealed with a kiss ❤️
+    </p>
+
+    <div class="envelope" id="envelope"
+         onclick="openEnvelope()">
+
+      <div class="envelope-back"></div>
+
+      <div class="letter">
+        <span class="letter-heart">♥</span>
+        <p>To My Favourite Person</p>
+        <small>A little piece of my heart...</small>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal">♥</div>
+
+    </div>
+
+    <p class="envelope-hint">
+      Tap the little heart to open your letter
+    </p>
+
+    <div class="bottom-decoration">
+      Made with endless love ♡
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =================================
+     FIRST PAGE - INTRODUCTION
+================================= -->
+
+<section class="page" id="introPage">
+
+  <div class="intro-container">
+
+    <div class="intro-text">
+
+      <small>OUR LOVE STORY · SINCE 2022</small>
+
+      <h1>Our love<br>story</h1>
+
+      <p>
+        Two hearts, one journey, and every little
+        moment in between.
+      </p>
+
+      <button class="primary-btn"
+              onclick="goTo('photoPage')">
+        Start the story ❤️
+      </button>
+
+    </div>
+
+    <div class="hero-frame">
+
+      <img
+        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85"
+        alt="Romantic couple"
+      >
+
+      <p>With love, always</p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =================================
+     SECOND PAGE - PHOTOBOOTH
+================================= -->
+
+<section class="page" id="photoPage">
+
+  <h1 class="section-title">Our Photobooth</h1>
+
+  <p class="section-subtitle">
+    Every picture has a little piece of our story...
+  </p>
+
+  <div class="photo-grid">
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
+        alt="Couple together">
+      <p>Somehow, I found you ❤️</p>
+    </div>
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
+        alt="Romantic celebration">
+      <p>My favourite memories</p>
+    </div>
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85"
+        alt="Love">
+      <p>My favourite person</p>
+    </div>
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=85"
+        alt="Happy moments">
+      <p>Laughing together</p>
+    </div>
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
+        alt="Romantic sunset">
+      <p>Forever feels beautiful</p>
+    </div>
+
+    <div class="photo-card">
+      <img
+        src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=85"
+        alt="Together">
+      <p>More memories to make</p>
+    </div>
+
+  </div>
+
+  <div class="next-area">
+
+    <p class="script"
+       style="font-size:25px;margin-bottom:20px">
+      And now, one little surprise awaits...
+    </p>
+
+    <button class="primary-btn"
+            onclick="goTo('passwordPage')">
+      Open your surprise 💌
+    </button>
+
+  </div>
+</section>
+
+
+<!-- =================================
+     THIRD PAGE - PASSWORD
+================================= -->
+
+<section class="page" id="passwordPage">
+
+  <div class="lock-heart">🔐</div>
+
+  <h2>A Little Secret</h2>
+
+  <p>Enter our special date to unlock your surprise ❤️</p>
+
+  <div class="pin-display">
+
+    <span class="pin-dot"></span>
+    <span class="pin-dot"></span>
+    <span class="pin-dot"></span>
+    <span class="pin-dot"></span>
+
+  </div>
+
+  <div class="keypad">
+
+    <button class="key" onclick="pressKey('1')">1</button>
+    <button class="key" onclick="pressKey('2')">2</button>
+    <button class="key" onclick="pressKey('3')">3</button>
+
+    <button class="key" onclick="pressKey('4')">4</button>
+    <button class="key" onclick="pressKey('5')">5</button>
+    <button class="key" onclick="pressKey('6')">6</button>
+
+    <button class="key" onclick="pressKey('7')">7</button>
+    <button class="key" onclick="pressKey('8')">8</button>
+    <button class="key" onclick="pressKey('9')">9</button>
+
+    <button class="key special" onclick="clearPin()">⌫</button>
+    <button class="key" onclick="pressKey('0')">0</button>
+    <button class="key special" onclick="checkPin()">♥</button>
+
+  </div>
+
+  <p id="pinMessage">A little secret between us...</p>
+
+</section>
+
+
+<!-- =================================
+     FINAL PAGE - SURPRISE LETTER
+================================= -->
+
+<section class="page" id="finalPage">
+
+  <div class="final-container">
+
+    <h1>A Memory to Keep ❤️</h1>
+
+    <img
+      class="final-photo"
+      src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1000&q=85"
+      alt="A special memory"
+    >
+
+    <div class="love-letter">
+
+      <h2>My Dearest Love,</h2>
+
+      <p>
+
+        Somehow, in a world full of people, I found you.
+        And since then, my heart has always felt at home
+        with you.
+
+        <br><br>
+
+        We have laughed, grown, learned and made memories.
+        Life may not always be perfect, but having you
+        beside me makes every journey special.
+
+        <br><br>
+
+        I don't know what the future holds for us,
+        but I hope we continue choosing each other,
+        supporting each other and making beautiful
+        memories together.
+
+        <br><br>
+
+        Thank you for being a beautiful part of my life.
+        I pray that God keeps our bond strong and blesses
+        us with many more years of happiness.
+
+        <br><br>
+
+        No matter where life takes us, you'll always
+        have a special place in my heart. ❤️
+
+      </p>
+
+      <div class="signature">
+        With all my love,<br>
+        Forever yours ❤️
+      </div>
+
+    </div>
+
+    <p class="ending-text">
+      The best is yet to come... ❤️
+    </p>
+
+  </div>
+</section>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+// PAGE NAVIGATION
+
+function goTo(pageId) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const target = document.getElementById(pageId);
+
+  if (!target) return;
+
+  target.classList.add('active');
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+  if (pageId === 'finalPage') {
+    createHearts();
+  }
+}
+
+
+// ENVELOPE OPENING
+
+let envelopeOpened = false;
+
+function openEnvelope() {
+
+  if (envelopeOpened) return;
+
+  envelopeOpened = true;
+
+  const envelope = document.getElementById('envelope');
+
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    goTo('introPage');
+  },1500);
+
+}
+
+
+// PIN SYSTEM
+
+let enteredPin = '';
+
+const correctPin = '0504';
+
+function updateDots() {
+
+  document.querySelectorAll('.pin-dot').forEach(
+    (dot,index) => {
+      dot.classList.toggle(
+        'filled',
+        index < enteredPin.length
+      );
+    }
+  );
+
+}
+
+
+function pressKey(number) {
+
+  if (enteredPin.length >= 4) return;
+
+  enteredPin += number;
+
+  updateDots();
+
+  if (enteredPin.length === 4) {
+
+    setTimeout(() => {
+      checkPin();
+    },300);
+
+  }
+
+}
+
+
+function clearPin() {
+
+  enteredPin = enteredPin.slice(0,-1);
+
+  updateDots();
+
+  document.getElementById('pinMessage').textContent =
+    'A little secret between us...';
+
+}
+
+
+function checkPin() {
+
+  const message = document.getElementById('pinMessage');
+
+  if (enteredPin.length !== 4) return;
+
+  if (enteredPin === correctPin) {
+
+    message.textContent =
+      'Correct! Your surprise is waiting ❤️';
+
+    setTimeout(() => {
+
+      enteredPin = '';
+
+      updateDots();
+
+      goTo('finalPage');
+
+    },700);
+
+  } else {
+
+    message.textContent =
+      'Oops! Try again, my love 💗';
+
+    setTimeout(() => {
+
+      enteredPin = '';
+
+      updateDots();
+
+      message.textContent =
+        'A little secret between us...';
+
+    },1000);
+
+  }
+
+}
+
+
+// KEYBOARD SUPPORT
+
+document.addEventListener('keydown',function(event) {
+
+  const passwordPage =
+    document.getElementById('passwordPage');
+
+  if (!passwordPage.classList.contains('active')) {
+    return;
+  }
+
+  if (/^[0-9]$/.test(event.key)) {
+    pressKey(event.key);
+  }
+
+  if (event.key === 'Backspace') {
+    clearPin();
+  }
+
+  if (event.key === 'Enter') {
+    checkPin();
+  }
+
+});
+
+
+// FLOATING HEARTS
+
+let heartsStarted = false;
+
+function createHearts() {
+
+  if (heartsStarted) return;
+
+  heartsStarted = true;
+
+  for (let i=0;i<20;i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement('div');
+
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+
+      heart.style.left =
+        Math.random()*95+'vw';
+
+      heart.style.bottom = '-30px';
+
+      heart.style.fontSize =
+        (15+Math.random()*20)+'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      },5000);
+
+    },i*250);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
